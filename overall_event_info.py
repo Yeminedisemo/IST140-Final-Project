@@ -1,4 +1,3 @@
-#imports the datetime module to make sure that the date entered for the event is a real date
 from datetime import datetime
 #defines a function that will get information about the event
 def get_event_info():
@@ -21,7 +20,6 @@ def get_event_info():
     event_types = ["Birthday", "Wedding", "Graduation", "Corporate", "Anniversary", "Party", "Holiday", "Other"]
     print("\nSelect an event type:")
     #uses a for loop to show the different event types
-    #uses start=1 so the loop doesnt start at 0
     for i, event_type in enumerate(event_types, start=1):
         print(f"{i}. {event_type}")
     #repeats while the user selects a valid event type
@@ -31,7 +29,6 @@ def get_event_info():
         #checks to see if the user entered a valid choice
         if choice.isdigit() and 1 <= int(choice) <= len(event_types):
             #stores the selected event type in the event dictionary
-            #converts the choice to an integer using int
             #subtracts 1 since the list positions being at an index of 0
             event["event_type"] = event_types[int(choice) - 1]
             break
@@ -44,7 +41,6 @@ def get_event_info():
         event_date = input("Enter the date of the event (MM/DD/YYYY): ").strip()
         try:
             #tries to convert the entered date to a datetime object
-            #and to see if it matches the mm/dd/yyyy format
             datetime.strptime(event_date, "%m/%d/%Y")
             #stores the valid date in the event dictionary
             event["event_date"] = event_date
@@ -54,7 +50,6 @@ def get_event_info():
             #will tell the user that the date format is invalid
             print("Invalid date format. Please enter the date as MM/DD/YYYY.")
     #aks the user to enter the location of the event and it adds it to the dictionary
-    #removes spaces with strip
     event["event_location"] = input("Enter the location of the event: ").strip()
     #validates the expected number of guests
     #ensures the input is a digit and greater than or equal to 1
@@ -72,7 +67,6 @@ def get_event_info():
     #returns the dictionary
     return event
 #defines a function that will display the information
-#this information is about the event and is stored in the event dictionary
 def display_event_info(event):
     #checks to see if the event dictionary is empty or not
     if not event:
